@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Conversor de Temperatura Pro</title>
+<style>
+    body {
+        font-family: Arial;
+        background: linear-gradient(135deg, #4facfe, #00f2fe);
+        color: white;
+        text-align: center;
+        padding: 50px;
+    }
+    .box {
+        background: rgba(255,255,255,0.2);
+        padding: 20px;
+        border-radius: 15px;
+        display: inline-block;
+    }
+    input {
+        padding: 10px;
+        font-size: 18px;
+        width: 200px;
+        margin-bottom: 15px;
+        border: none;
+        border-radius: 8px;
+    }
+    .result {
+        margin: 10px;
+        font-size: 18px;
+    }
+</style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Conversor de Temperatura</h2>
+
+    <input type="number" id="inputTemp" placeholder="Escribe un valor" oninput="convertir()">
+
+    <div class="result" id="celsius"></div>
+    <div class="result" id="fahrenheit"></div>
+    <div class="result" id="kelvin"></div>
+</div>
+
+<script>
+function convertir() {
+    let valor = parseFloat(document.getElementById("inputTemp").value);
+
+    if (isNaN(valor)) {
+        document.getElementById("celsius").innerText = "";
+        document.getElementById("fahrenheit").innerText = "";
+        document.getElementById("kelvin").innerText = "";
+        return;
+    }
+
+    // Tomamos el valor como Celsius base
+    let c = valor;
+    let f = (c * 9/5) + 32;
+    let k = c + 273.15;
+
+    document.getElementById("celsius").innerText = "Celsius: " + c.toFixed(2) + " °C";
+    document.getElementById("fahrenheit").innerText = "Fahrenheit: " + f.toFixed(2) + " °F";
+    document.getElementById("kelvin").innerText = "Kelvin: " + k.toFixed(2) + " K";
+}
+</script>
+
+</body>
+</html>
